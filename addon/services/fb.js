@@ -2,7 +2,6 @@ import Evented from "@ember/object/evented";
 import Service from "@ember/service";
 import { getOwner } from "@ember/application";
 import { Promise, resolve, reject } from "rsvp";
-import { next } from "@ember/runloop";
 
 export default class Fb extends Service.extend(Evented) {
     fbInitPromise = null;
@@ -35,7 +34,7 @@ export default class Fb extends Service.extend(Evented) {
         this.fbInitPromise = new Promise(function (resolve) {
             window.fbAsyncInit = function () {
                 window.FB.init(initSettings);
-                next(null, resolve);
+                resolve();
             };
             // URL for the SDK is built according to locale. Defaults to `en_US`.
             const scriptURL = `https://connect.facebook.net/${locale}/sdk.js`;
@@ -95,11 +94,11 @@ export default class Fb extends Service.extend(Evented) {
             return new Promise(function (resolve, reject) {
                 window.FB.api(path, method, parameters, function (response) {
                     if (response.error) {
-                        next(null, reject, response.error);
+                        reject(response.error);
                         return;
                     }
 
-                    next(null, resolve, response);
+                    resolve(response);
                 });
             });
         });
@@ -131,11 +130,11 @@ export default class Fb extends Service.extend(Evented) {
             return new Promise(function (resolve, reject) {
                 window.FB.ui(params, function (response) {
                     if (response && !response.error_code) {
-                        next(null, resolve, response);
+                        resolve(response);
                         return;
                     }
 
-                    next(null, reject, response);
+                    reject(response);
                 });
             });
         });
@@ -147,7 +146,7 @@ export default class Fb extends Service.extend(Evented) {
         return this.FBInit().then(function () {
             return new Promise(function (resolve) {
                 window.FB.getLoginStatus(function (response) {
-                    next(null, resolve, response);
+                    resolve(response);
                 }, forceRequest);
             });
         });
@@ -166,9 +165,9 @@ export default class Fb extends Service.extend(Evented) {
                 window.FB.login(function (response) {
                     if (response.authResponse) {
                         service.accessToken = response.authResponse.accessToken;
-                        next(null, resolve, response);
+                        resolve(response);
                     } else {
-                        next(null, reject, response);
+                        reject(response);
                     }
                 }, params);
             });
@@ -179,7 +178,7 @@ export default class Fb extends Service.extend(Evented) {
         return this.FBInit().then(function () {
             return new Promise(function (resolve) {
                 window.FB.logout(function (response) {
-                    next(null, resolve, response);
+                    resolve(response);
                 });
             });
         });
@@ -193,7 +192,7 @@ export default class Fb extends Service.extend(Evented) {
         return this.FBInit().then(function () {
             return new Promise(function (resolve) {
                 return window.FB.XFBML.parse(undefined, function () {
-                    next(null, resolve, "XFBML.parse");
+                    resolve("XFBML.parse");
                 });
             });
         });
