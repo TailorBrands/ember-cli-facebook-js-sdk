@@ -1,6 +1,6 @@
 {
-    "name": "@allright-com/ember-cli-facebook-js-sdk",
-    "version": "2.1.1",
+    "name": "ember-cli-facebook-js-sdk",
+    "version": "3.0.0",
     "description": "A simple wrapper for the Facebook JS SDK.",
     "keywords": [
         "ember-addon",
@@ -15,7 +15,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git@github.com:allright-com/ember-cli-facebook-js-sdk.git"
+        "url": "git@github.com:TailorBrands/ember-cli-facebook-js-sdk.git"
     },
     "publishConfig": {
         "registry": "https://npm.pkg.github.com"
